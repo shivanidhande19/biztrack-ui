@@ -1,0 +1,187 @@
+<!-- <div class="container py-3">
+<!-- 
+  ⭐ Add Order Form -->
+   <!-- <div class="card p-3 shadow-sm mb-4">
+    <h4 class="mb-3">➕ Add Order</h4>
+
+    <form (ngSubmit)="addOrder()">
+
+      <div class="mb-2">
+        <label>Customer Name</label>
+        <input type="text" class="form-control" [(ngModel)]="newOrder.customerName" name="customerName" required>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col">
+          <label>Order Date</label>
+          <input type="date" class="form-control" [(ngModel)]="newOrder.orderDate" name="orderDate" required>
+        </div>
+        <div class="col">
+          <label>Delivery Date</label>
+          <input type="date" class="form-control" [(ngModel)]="newOrder.deliveryDate" name="deliveryDate">
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label>Description</label>
+        <textarea class="form-control" [(ngModel)]="newOrder.description" name="description"></textarea>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col">
+          <label>Advance Amount</label>
+          <input type="number" class="form-control" [(ngModel)]="newOrder.advanceAmount" name="advanceAmount">
+        </div>
+        <div class="col">
+          <label>Total Amount</label>
+          <input type="number" class="form-control" [(ngModel)]="newOrder.totalAmount" name="totalAmount" required>
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label>Status</label>
+        <select class="form-control" [(ngModel)]="newOrder.status" name="status">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div> -->
+
+      <!-- <button class="btn btn-success">Add Order</button>
+
+    </form>
+  </div>  -->
+
+  <!-- ⭐ Orders Table --> 
+  <!-- <div class="card p-3 shadow-sm">
+    <h4 class="mb-3">📋 Orders List</h4>
+
+    <table class="table table-bordered table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>Customer</th>
+          <th>Order Date</th>
+          <th>Delivery Date</th>
+          <th>Description</th>
+          <th>Advance</th>
+          <th>Total</th>
+          <th>Pending</th>
+          <th>Status</th>
+          <th width="80">Action</th>
+        </tr>
+      </thead>
+<!--  -->
+      <!-- <tbody>
+        <tr *ngFor="let o of orders">
+          <td>{{ o.customerName }}</td>
+          <td>{{ o.orderDate }}</td>
+          <td>{{ o.deliveryDate }}</td>
+          <td>{{ o.description }}</td>
+          <td>₹{{ o.advanceAmount }}</td>
+          <td>₹{{ o.totalAmount }}</td>
+          <td>₹{{ o.pendingAmount }}</td>
+          <td>{{ o.status }}</td>
+
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="deleteOrder(o.id)">Delete</button>
+          </td>
+        </tr> -->
+
+        <!-- <tr *ngIf="orders.length === 0">
+          <td colspan="9" class="text-center text-muted">No Orders Found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>  -->
+ 
+
+<div class="card p-3 shadow-sm mb-4">
+  <h4 class="mb-3">➕ Add Order</h4>
+  <form (ngSubmit)="addOrder()">
+    <div class="mb-2">
+      <label>Customer Name</label>
+      <input type="text" class="form-control" [(ngModel)]="newOrder.customerName" name="customerName" required>
+    </div>
+
+    <div class="row mb-2">
+      <div class="col">
+        <label>Order Date</label>
+        <input type="date" class="form-control" [(ngModel)]="newOrder.orderDate" name="orderDate" required>
+      </div>
+      <div class="col">
+        <label>Delivery Date</label>
+        <input type="date" class="form-control" [(ngModel)]="newOrder.deliveryDate" name="deliveryDate">
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <label>Description</label>
+      <textarea class="form-control" [(ngModel)]="newOrder.description" name="description"></textarea>
+    </div>
+
+    <div class="row mb-2">
+      <div class="col">
+        <label>Advance Amount</label>
+        <input type="number" class="form-control" [(ngModel)]="newOrder.advanceAmount" name="advanceAmount">
+      </div>
+      <div class="col">
+        <label>Total Amount</label>
+        <input type="number" class="form-control" [(ngModel)]="newOrder.totalAmount" name="totalAmount" required>
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <label>Status</label>
+      <select class="form-control" [(ngModel)]="newOrder.status" name="status">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <button class="btn btn-success">Add Order</button>
+  </form>
+</div>
+
+<!-- Orders Table -->
+<div class="card p-3 shadow-sm">
+  <h4 class="mb-3">📋 Orders List</h4>
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Customer</th>
+        <th>Order Date</th>
+        <th>Delivery Date</th>
+        <th>Description</th>
+        <th>Advance</th>
+        <th>Total</th>
+        <th>Pending</th>
+        <th>Status</th>
+        <th width="160">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>{{ o.customerName }}</td>
+        <td>{{ o.orderDate | date:'dd/MM/yyyy' }}</td>
+        <td>{{ o.deliveryDate ? (o.deliveryDate | date:'dd/MM/yyyy') : '-' }}</td>
+        <td>{{ o.description }}</td>
+        <td>₹{{ o.advanceAmount }}</td>
+        <td>₹{{ o.totalAmount }}</td>
+        <td>₹{{ o.pendingAmount }}</td>
+        <td>{{ o.status }}</td>
+        <td>
+          <button *ngIf="o.status !== 'Completed'" class="btn btn-success btn-sm me-1" (click)="completeOrder(o)">Complete</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteOrder(o.id)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="orders.length === 0">
+        <td colspan="9" class="text-center text-muted">No Orders Found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

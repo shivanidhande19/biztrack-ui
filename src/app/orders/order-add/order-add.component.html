@@ -1,0 +1,52 @@
+ <div class="card p-3 shadow-sm">
+
+  <h5 class="mb-3">➕ Add Order</h5>
+
+  <form (ngSubmit)="submit()">
+
+    <div class="mb-2">
+      <label>Customer Name</label>
+      <input type="text" [(ngModel)]="order.customerName" name="customerName" class="form-control" required>
+    </div>
+
+    <div class="mb-2 row">
+      <div class="col">
+        <label>Order Date</label>
+        <input type="date" [(ngModel)]="order.orderDate" name="orderDate" class="form-control" required>
+      </div>
+      <div class="col">
+        <label>Delivery Date</label>
+        <input type="date" [(ngModel)]="order.deliveryDate" name="deliveryDate" class="form-control">
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <label>Description</label>
+      <textarea [(ngModel)]="order.description" name="description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-2 row">
+      <div class="col">
+        <label>Advance Amount</label>
+        <input type="number" [(ngModel)]="order.advanceAmount" name="advanceAmount" class="form-control">
+      </div>
+      <div class="col">
+        <label>Total Amount</label>
+        <input type="number" [(ngModel)]="order.totalAmount" name="totalAmount" class="form-control" required>
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <label>Status</label>
+      <select [(ngModel)]="order.status" name="status" class="form-control">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Add Order</button>
+
+  </form>
+</div> 
+

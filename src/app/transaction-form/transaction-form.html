@@ -1,0 +1,99 @@
+<div class="card shadow-sm border-0 p-4 form-card">
+  <div class="card-header text-center bg-gradient-primary text-white rounded-top py-3">
+    <h4 class="mb-0 fw-semibold">💰 Add New Transaction</h4>
+  </div>
+
+  <div class="mb-3">
+        <label class="form-label fw-semibold">Name</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter description"
+          [(ngModel)]="transaction.customerName"
+          name="customerName"
+          required
+        />
+      </div>
+      
+  <div class="card-body mt-3">
+    <form (ngSubmit)="submitTransaction()">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Date</label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="transaction.date"
+          name="date"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Description</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter description"
+          [(ngModel)]="transaction.description"
+          name="description"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Category</label>
+        <select
+          class="form-select"
+          [(ngModel)]="transaction.category"
+          name="category"
+          required
+        >
+          <option [ngValue]="{ id: 1, name: 'Cake' }">Cake</option>
+          <option [ngValue]="{ id: 2, name: 'Reel' }">Reel</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Type</label>
+        <select
+          class="form-select"
+          [(ngModel)]="transaction.type"
+          name="type"
+          required
+        >
+          <option value="INCOME">INCOME</option>
+          <option value="EXPENSE">EXPENSE</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Amount (₹)</label>
+        <input
+          type="number"
+          class="form-control"
+          placeholder="Enter amount"
+          [(ngModel)]="transaction.amount"
+          name="amount"
+          required
+        />
+      </div>
+
+      <button
+        class="btn btn-primary w-100 fw-semibold"
+        type="submit"
+        [disabled]="loading"
+      >
+        <i class="bi bi-plus-circle me-2"></i>
+        {{ loading ? 'Adding...' : '➕ Add Transaction' }}
+      </button>
+    </form>
+
+    <div
+      *ngIf="successMessage"
+      class="alert alert-success text-center mt-3 p-2"
+    >
+      {{ successMessage }}
+    </div>
+  </div>
+</div>
+

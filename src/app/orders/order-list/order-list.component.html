@@ -1,0 +1,48 @@
+<div class="card shadow-sm rounded-4 p-3">
+  <h5 class="mb-3">➕ Add New Order</h5>
+  <form #orderForm="ngForm" (ngSubmit)="addOrder(orderForm.value)">
+    <div class="row g-2 mb-2">
+      <div class="col">
+        <input type="text" name="customerName" ngModel class="form-control" placeholder="Customer Name" required />
+      </div>
+      <div class="col">
+        <input type="text" name="description" ngModel class="form-control" placeholder="Order Description" required />
+      </div>
+      <div class="col">
+        <input type="number" name="totalAmount" ngModel class="form-control" placeholder="Amount" required />
+      </div>
+      <div class="col">
+        <button type="submit" class="btn btn-primary w-100">Add Order</button>
+      </div>
+    </div>
+  </form>
+
+  <h5 class="mt-4 mb-2">📋 Pending Orders</h5>
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Customer</th>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th width="120">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>{{ order.customerName }}</td>
+        <td>{{ order.description }}</td>
+        <td>₹{{ order.totalAmount }}</td>
+        <td>{{ order.status }}</td>
+        <td>
+          <button *ngIf="order.status === 'Pending'" class="btn btn-success btn-sm me-1" (click)="completeOrder(order)">Complete</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteOrder(order)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="orders.length === 0">
+        <td colspan="5" class="text-center text-muted">No Pending Orders</td>
+      </tr>
+    </tbody>
+  </table>
+</div> 
+

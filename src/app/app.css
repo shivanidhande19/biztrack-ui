@@ -1,0 +1,114 @@
+/* 🌟 Header Styling */
+.app-header {
+  background: linear-gradient(90deg, #67a7eb, #00c6ff);
+  color: white;
+  padding: 15px 0;
+  border-bottom: 3px solid #0056b3;
+}
+
+.app-title {
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+}
+
+.tagline {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #e0f7ff;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  padding: 5px;
+}
+
+/* 🌟 Background Styling */
+body, html {
+  background: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100%;
+  margin: 0;
+}
+
+/* 🌟 Main Container */
+.main-content {
+  min-height: calc(100vh - 80px);
+  background: #f4f7fc;
+  padding-top: 20px;
+}
+
+/* 🌟 Card Styling */
+.card {
+  border-radius: 12px;
+  border: none;
+  background: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-weight: 600;
+  color: #007bff;
+}
+
+/* 🌟 Buttons */
+button.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+  transition: background-color 0.2s ease;
+}
+
+button.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+/* 🌟 Table Styling */
+.table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.table th {
+  background-color: #007bff;
+  color: white;
+  border: none;
+}
+
+.table td {
+  background-color: white;
+  border-top: 1px solid #dee2e6;
+}
+
+.table tr:hover td {
+  background-color: #e9f5ff;
+}
+
+/* 🌟 Delete Button */
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-danger:hover {
+  background-color: #b52a36;
+}
+
+/* 🌟 Responsive */
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 1.4rem;
+  }
+  .tagline {
+    font-size: 0.9rem;
+  }
+}

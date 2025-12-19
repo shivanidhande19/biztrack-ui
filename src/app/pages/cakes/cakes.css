@@ -1,0 +1,11 @@
+.summary-card {
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.summary-card h6 {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+.summary-card p { margin: 0; }
+

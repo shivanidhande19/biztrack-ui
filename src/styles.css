@@ -1,0 +1,14 @@
+.summary-card {
+  flex: 1;
+  margin-right: 1rem;
+  text-align: center;
+}
+
+.summary-card:last-child {
+  margin-right: 0;
+}
+
+.summary-card h6 {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}

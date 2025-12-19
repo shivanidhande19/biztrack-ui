@@ -1,0 +1,77 @@
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold text-primary mb-2">💼 Shivash</h1>
+    <p class="text-muted fs-5">Smart Business & Expense Tracker</p>
+  </div>
+
+  <!-- Add Transaction Card -->
+  <div class="card app-card border-0 shadow rounded-4 overflow-hidden mb-4">
+    <div class="card-header app-card-header text-white fw-semibold">
+   
+    </div>
+    <div class="card-body">
+      <transaction-form (transactionAdded)="onTransactionAdded($event)"></transaction-form>
+    </div>
+  </div>
+
+  <!-- Recent Transactions Section -->
+  <div *ngIf="transactions.length > 0" class="card app-card border-0 shadow rounded-4 mt-4">
+    <div class="card-header app-card-header text-white fw-semibold">
+      🧾 Recent Transactions
+    </div>
+    <div class="card-body p-0">
+      <table class="table app-table table-hover mb-0 align-middle">
+        <thead class="app-thead">
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th class="text-end">Amount (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let txn of transactions">
+            <td>{{ txn.date }}</td>
+            <td>
+              <span [class.text-success]="txn.type === 'INCOME'" 
+                    [class.text-danger]="txn.type === 'EXPENSE'">
+                {{ txn.type }}
+              </span>
+            </td>
+            <td>{{ txn.category }}</td>
+            <td>{{ txn.description }}</td>
+            <td class="text-end fw-semibold">
+              <span [class.text-success]="txn.type === 'INCOME'"
+                    [class.text-danger]="txn.type === 'EXPENSE'">
+                ₹{{ txn.amount | number:'1.2-2' }}
+              </span>
+            </td>
+          </tr>
+
+          <!-- When No Transactions -->
+          <tr *ngIf="transactions.length === 0">
+            <td colspan="5" class="text-center text-muted py-3">
+              No transactions recorded yet.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Quick Navigation -->
+  <div class="d-flex justify-content-center gap-3 mt-5 flex-wrap">
+    <a routerLink="/dashboard" class="btn btn-primary px-4 rounded-pill">
+      📊 Go to Dashboard
+    </a>
+    <a routerLink="/cakes" class="btn btn-success px-4 rounded-pill">
+      🎂 View Cakes
+    </a>
+    
+  </div>
+
+</div>

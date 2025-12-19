@@ -1,0 +1,105 @@
+<!-- <div class="container py-4">
+  <div class="row text-center mb-4">
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow bg-success text-white">
+        <h6>Total Income</h6>
+        <p class="fw-bold">₹{{ 0 }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow bg-danger text-white">
+        <h6>Total Expense</h6>
+        <p class="fw-bold">₹{{ 0 }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow bg-primary text-white">
+        <h6>Balance</h6>
+        <p class="fw-bold">₹{{ 0 }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cake Transactions  -->
+ <!-- <app-transaction-list
+  [categoryFilter]="1"
+  (summaryChanged)="null">
+</app-transaction-list> -->
+
+<!-- Cake Orders  -->
+<!-- <div class="card border-0 shadow rounded-4 mt-4 p-3">
+  <h4 class="mb-3">📦 Orders (Cake)</h4>
+  <app-orders></app-orders>
+</div> 
+ 
+
+ <div class="container py-4">
+  <div class="row text-center mb-4">
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow bg-success text-white">
+        <h6>Total Income</h6>
+        <p class="fw-bold">₹{{ totalIncome }}</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow bg-danger text-white">
+        <h6>Total Expense</h6>
+        <p class="fw-bold">₹{{ totalExpense }}</p>
+      </div> 
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow" [ngClass]="balance >= 0 ? 'bg-primary text-white' : 'bg-danger text-white'">
+        <h6>Balance</h6>
+        <p class="fw-bold">₹{{ balance }}</p>
+      </div>
+    </div>
+  </div> 
+
+ 
+<app-orders></app-orders> 
+
+  -->
+
+
+  <div class="container py-4">
+  <div class="row text-center mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="p-3 rounded shadow bg-success text-white">
+        <h6>Total Income</h6>
+        <p class="fw-bold">₹{{ totalIncome }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="p-3 rounded shadow bg-danger text-white">
+        <h6>Total Expense</h6>
+        <p class="fw-bold">₹{{ totalExpense }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="p-3 rounded shadow" [ngClass]="balance >= 0 ? 'bg-primary text-white' : 'bg-danger text-white'">
+        <h6>Balance</h6>
+        <p class="fw-bold">₹{{ balance }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction tables (left) -->
+  <div class="mb-4">
+    <transaction-list
+      [categoryFilter]="cakeCategoryId"
+      (summaryChanged)="onSummaryUpdate($event)">
+    </transaction-list>
+  </div>
+
+  <!-- Add Order and Orders list -->
+  <div class="mb-4">
+    <app-orders
+      [categoryId]="cakeCategoryId"
+      (orderCompleted)="onOrderCompleted()">
+    </app-orders>
+  </div>
+</div>
